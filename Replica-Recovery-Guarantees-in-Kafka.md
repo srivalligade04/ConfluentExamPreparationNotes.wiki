@@ -20,3 +20,5 @@
 
 * It becomes a follower unless re-elected.
 * It follows the same recovery process to rejoin the ISR.
+
+![image](https://github.com/user-attachments/assets/1e4bdadc-51c7-47d3-becf-994e06a05de6)
