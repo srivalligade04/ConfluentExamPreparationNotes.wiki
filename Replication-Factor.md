@@ -17,3 +17,4 @@ The replication factor determines how many copies of each partition Kafka mainta
 * This prevents acknowledging writes that only exist on a single broker.
 * Better Support for Safe Failover
 * If a leader fails, Kafka can promote another in-sync replica without needing to resort to an unclean leader.
+![image](https://github.com/user-attachments/assets/2af72c6b-a3a5-4f1d-bd9a-120ce40a1573)
