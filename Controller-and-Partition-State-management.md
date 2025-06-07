@@ -38,3 +38,29 @@ The controller manages transitions between these states based on broker availabi
 * ISR Replicas: In-Sync Replicas that receive updated leadership info.
 * Metadata Propagation: Sends updated metadata to all clients.
 * Clients: Use the metadata to route requests to the correct brokers.
+
+## What Are Partitions Without Leaders?
+A partition without a leader is a partition for which:
+
+* The current leader broker has failed or is unreachable.
+* No other in-sync replica (ISR) is available to take over as leader.
+* As a result, the partition becomes unavailable.
+
+## Common Causes
+* Broker Failure: The broker hosting the leader crashes or is disconnected.
+* ISR Shrinkage: All followers fall out of sync, leaving no eligible replicas.
+* Unclean Leader Election Disabled: Kafka won't promote out-of-sync replicas to leader, even if no ISR is available.
+* Network Partition: Brokers can't communicate with the controller or each other.
+* Controller Failure: The controller is down or hasn't reassigned leadership yet.
+
+## How to Detect
+* You can use the Kafka CLI: kafka-topics.sh --describe --bootstrap-server <broker>
+
+### Look for partitions where: Look for partitions where:
+
+* Leader: -1 (means no leader)
+* OfflineReplicas is non-empty
+### Or monitor via JMX metrics:
+
+* kafka.server:type=ReplicaManager,name=UnderReplicatedPartitions
+* kafka.controller:type=KafkaController,name=OfflinePartitionsCount
