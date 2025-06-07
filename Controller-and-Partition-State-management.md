@@ -29,3 +29,12 @@ The controller manages transitions between these states based on broker availabi
 * The controller detects the failure.
 * It reassigns partition leadership to another ISR replica.
 * Updates are propagated to all brokers and clients.
+
+## Controller Flow Breakdown:
+* Cluster Controller: Central coordinator for cluster-wide tasks.
+* Broker Failure Detection: Monitors broker health (via ZooKeeper or KRaft).
+* Leader Election: Elects new partition leaders if a broker fails.
+* Partition State Transitions: Updates partition states (e.g., online, offline).
+* ISR Replicas: In-Sync Replicas that receive updated leadership info.
+* Metadata Propagation: Sends updated metadata to all clients.
+* Clients: Use the metadata to route requests to the correct brokers.
