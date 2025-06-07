@@ -1,6 +1,6 @@
 To preserve message, send order in Kafka, especially from a producer to a topic, you need to understand how Kafka handles partitioning and message sequencing.
 ## Kafka Guarantees Message Order Per Partition
-Kafka preserves the order of messages within a single partition. So, if you want to maintain the order of messages:
+Kafka preserves the order of messages within a single partition. So, if you want to maintain the order of messages
 
 ## 1. Use a Single Partition (or Keyed Messages)
 If all messages go to one partition, Kafka guarantees they will be written and read in order.
