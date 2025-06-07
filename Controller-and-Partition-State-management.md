@@ -20,3 +20,12 @@ Each Kafka topic is divided into partitions, and each partition has:
 Kafka tracks the state of each partition using a state machine. Key states include:
 
 ![image](https://github.com/user-attachments/assets/49b4dda3-03bd-4801-a7b3-29bde4c0841c)
+
+## Transitions:
+The controller manages transitions between these states based on broker availability, ISR changes, and topic configurations
+
+### Example Flow:
+* A broker goes down.
+* The controller detects the failure.
+* It reassigns partition leadership to another ISR replica.
+* Updates are propagated to all brokers and clients.
