@@ -29,8 +29,8 @@ EOS: With additional settings (transactional.id, etc.), Kafka can guarantee exac
 ## 5. Delivery Timeout
 delivery.timeout.ms: Maximum time the producer will try to send a message before giving up. It bounds the total time spent on retries.
 ###  Flow Summary:
-Producer sends message.
-Broker (leader) writes to log.
-If acks=all, waits for ISR replicas to confirm.
-If failure occurs, producer retries (if configured).
-Once acknowledged, the message is considered durable.
+* Producer sends message.
+* Broker (leader) writes to log.
+* If acks=all, waits for ISR replicas to confirm.
+* If failure occurs, producer retries (if configured).
+* Once acknowledged, the message is considered durable.
