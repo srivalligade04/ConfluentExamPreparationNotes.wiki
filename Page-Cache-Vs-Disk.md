@@ -8,3 +8,15 @@
 
 1.Eventually, the OS flushes the page cache to persistent storage (e.g., SSD or HDD).
 2.Kafka ensures durability by using fsync (based on log.flush.interval.messages or log.flush.interval.ms) to force data to disk.
+
+## 2. Zero-Copy Transfer in Kafka
+Kafka uses zero-copy to efficiently send data from disk to the network socket without copying it into user space.
+
+###  How It Works:
+* Kafka stores messages in log segments on disk.
+* When a consumer fetches data, Kafka uses the sendfile() system call.
+* sendfile() transfers data directly from the page cache or disk to the network socket, bypassing user space.
+### Benefits:
+* Reduces CPU usage (no user-kernel-user transitions).
+* Minimizes memory copies.
+* Improves throughput for high-volume data transfer.
