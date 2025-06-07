@@ -3,9 +3,9 @@ Kafka producers maintain durability through a combination of acknowledgment sett
 ## 1. Acknowledgment (acks) Settings
 This controls how many broker acknowledgments the producer waits for before considering a message as successfully sent:
 
-acks=0: No durability guarantee. The producer doesn't wait for any acknowledgment.
-acks=1: The leader broker writes the message to its local log and acknowledges. If the leader crashes before followers replicate, data may be lost.
-acks=all or acks=-1: The leader waits for all in-sync replicas (ISR) to acknowledge. This provides strong durability.
+* acks=0: No durability guarantee. The producer doesn't wait for any acknowledgment.
+* acks=1: The leader broker writes the message to its local log and acknowledges. If the leader crashes before followers replicate, data may be lost.
+* acks=all or acks=-1: The leader waits for all in-sync replicas (ISR) to acknowledge. This provides strong durability.
 
 ## 2. Retries and Backoff
 
