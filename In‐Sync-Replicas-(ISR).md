@@ -21,3 +21,5 @@ Maintaining the ISR (In-Sync Replica) list and handling follower or leader failu
 * If no ISR is available:
 * If unclean.leader.election.enable=true, Kafka may promote an out-of-sync replica (risk of data loss).
 * If false, the partition remains unavailable until an ISR replica comes back.
+
+![image](https://github.com/user-attachments/assets/5f7d6671-331e-423d-a5c2-5eb3b22b342d)
