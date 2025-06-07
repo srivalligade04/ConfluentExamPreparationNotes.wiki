@@ -13,3 +13,11 @@ Maintaining the ISR (In-Sync Replica) list and handling follower or leader failu
 ### When It Recovers:
 * The follower catches up with the leader.
 * Once fully caught up, it's added back to the ISR.
+
+ ## If the Leader Fails
+###  What Happens:
+* The controller detects the failure (via ZooKeeper or KRaft).
+* It selects a new leader from the ISR list.
+* If no ISR is available:
+* If unclean.leader.election.enable=true, Kafka may promote an out-of-sync replica (risk of data loss).
+* If false, the partition remains unavailable until an ISR replica comes back.
