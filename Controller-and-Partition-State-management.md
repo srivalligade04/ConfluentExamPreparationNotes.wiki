@@ -1,0 +1,22 @@
+The Cluster Controller is a special Kafka broker that is elected to manage cluster-wide administrative tasks.
+
+## Responsibilities:
+Leader election for partitions.
+Detecting broker failures via ZooKeeper (in older versions) or KRaft (in newer versions).
+Reassigning partition leadership when a broker goes offline.
+Managing topic metadata and distributing it to other brokers.
+
+## Election:
+In ZooKeeper-based Kafka, the controller is elected via ZooKeeper.
+In KRaft mode (Kafka Raft Metadata mode), the controller is elected using the Raft consensus protocol.
+
+## 2. Partition State Management
+Each Kafka topic is divided into partitions, and each partition has:
+
+* A leader (handles all reads/writes).
+* Followers (replicate data from the leader).
+
+## Partition States:
+Kafka tracks the state of each partition using a state machine. Key states include:
+
+![image](https://github.com/user-attachments/assets/49b4dda3-03bd-4801-a7b3-29bde4c0841c)
