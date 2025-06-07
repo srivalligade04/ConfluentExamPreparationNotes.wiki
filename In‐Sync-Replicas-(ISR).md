@@ -4,3 +4,12 @@ Maintaining the ISR (In-Sync Replica) list and handling follower or leader failu
 * Kafka brokers periodically check if followers are lagging behind using:
  1. replica.lag.time.max.ms: Max time a follower can lag before being removed from ISR.
  2.  replica.lag.max.messages: Max number of messages a follower can lag (deprecated in newer versions).
+
+## If a Follower Fails or Falls Behind
+### What Happens:
+* The controller detects the lag or failure.
+* The follower is removed from the ISR.
+* The ISR list is updated and propagated to all brokers.
+### When It Recovers:
+* The follower catches up with the leader.
+* Once fully caught up, it's added back to the ISR.
