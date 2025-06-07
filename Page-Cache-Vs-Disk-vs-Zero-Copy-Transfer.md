@@ -20,3 +20,6 @@ Kafka uses zero-copy to efficiently send data from disk to the network socket wi
 * Reduces CPU usage (no user-kernel-user transitions).
 * Minimizes memory copies.
 * Improves throughput for high-volume data transfer.
+##  Kafka Configs Related to This
+
+![image](https://github.com/user-attachments/assets/bf89acf5-ddfe-40fc-afa1-999e893f0bbb)
