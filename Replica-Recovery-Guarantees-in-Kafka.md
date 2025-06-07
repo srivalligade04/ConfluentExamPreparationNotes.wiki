@@ -4,9 +4,18 @@
 * Kafka uses write-ahead logs for each partition.
 * Followers replicate the leader’s log sequentially, ensuring consistency.
 ## 2. High Watermark (HW)
+
+The High Watermark is the highest offset in a Kafka partition that has been replicated to all in-sync replicas (ISR). It represents the point up to which data is considered committed and safe to be read by consumers.
+
 * The HW marks the last offset replicated to all ISR replicas.
 * Only messages below the HW are considered committed and are visible to consumers.
 * During recovery, replicas truncate their logs to the HW to avoid divergence.
+
+### Why It Matters
+* Producers can send messages beyond the HW, but those messages are not considered committed until replicated to all ISR members.
+* Consumers can only read messages up to the HW, ensuring they only see durable data.
+* Followers use the HW to truncate uncommitted data during recovery.
+
 ## 3. Follower Recovery Process
 ### When a follower broker restarts:
 
