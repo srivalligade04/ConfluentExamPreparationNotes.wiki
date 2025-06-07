@@ -23,3 +23,14 @@ Maintaining the ISR (In-Sync Replica) list and handling follower or leader failu
 * If false, the partition remains unavailable until an ISR replica comes back.
 
 ![image](https://github.com/user-attachments/assets/5f7d6671-331e-423d-a5c2-5eb3b22b342d)
+
+##  Kafka Fault Tolerance Rule
+* Kafka can tolerate up to n - 1 failures only if all remaining replicas are in the ISR (In-Sync Replica) list.
+
+Example:
+Replication factor (n) = 3
+ISR = [Broker 1, Broker 2, Broker 3]
+Kafka can tolerate:
+
+1 broker failure safely (e.g., Broker 2 goes down → ISR = [Broker 1, Broker 3])
+2 broker failures only if unclean leader election is enabled and you're willing to risk data loss
