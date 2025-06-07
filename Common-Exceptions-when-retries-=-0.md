@@ -25,3 +25,8 @@ Setting retries=0 is risky in production because:
 
 * Transient issues (like leader changes or brief network hiccups) will cause message loss.
 * You lose Kafka’s built-in resilience.
+
+## Best Practice
+
+* retries=5  # or higher
+* enable.idempotence=true  # for safe retries without duplicates
