@@ -29,5 +29,4 @@ This improves throughput but can cause out-of-order delivery if retries happen.
 For Ordering Guarantees: max.in.flight.requests.per.connection=1
 This ensures when combined with enable.idempotence=true acks=all
 
-Summary Table:
 ![image](https://github.com/user-attachments/assets/dc742205-c17f-46ea-86c4-d27561a565f9)
